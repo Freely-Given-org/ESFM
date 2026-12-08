@@ -11,6 +11,14 @@ In this document, we use the term _original language_ to
 refer any of Hebrew or Aramaic, or Koine Greek.
 (In translation books, that might also be called the _source language_.)
 
+## Version history
+
+* **v0.7** (December 2026): One word can link to several word-table rows with ‘+’-joined numbers,
+e.g., `Israelis¦25551+25552`
+(see [Linking directly to an original-language table](#linking-directly-to-an-original-language-table)).
+Every valid v0.6 file is also valid v0.7, but software that reads word numbers
+needs updating to accept the new form.
+
 ## USFM Headers
 
 Looking at the start of a traditional USFM file for a Bible translation:
@@ -33,7 +41,7 @@ we add the following [\rem](https://ubsicap.github.io/usfm/identification/index.
 \id 1JN - Matigsalug Translation v1.0.17
 \usfm 3.0
 \ide UTF-8
-\rem ESFM v0.6 JN1
+\rem ESFM v0.7 JN1
 \rem WORKDATA Matigsalug.txt
 \rem FILEDATA Matigsalug.JN1.txt
 \rem WORDTABLE Matigsalug.words.tsv
@@ -142,6 +150,9 @@ Line #1 is the first line after the column headers.
 As seen above, if you add some words later,
 there’s nothing to suggest that the ESFM words
 must have consecutive row numbers -- just UNIQUE row numbers.
+(That applies when the WORDTABLE is the translation’s own word table.
+A translation can instead link directly to an original-language word table --
+see [Linking directly to an original-language table](#linking-directly-to-an-original-language-table) below.)
 
 Words in headings, introductions and footnotes, etc.
 can all contain these line numbers if desired.
@@ -152,6 +163,34 @@ The now-unused word rows can be marked as deprecated.
 Once the translation is published,
 the deprecated rows can be deleted and all the words renumbered (i.e., normalised),
 but we’re not recommending that that happen during normal editing.
+
+### Linking directly to an original-language table
+
+Instead of giving every translated word its own row in its own table,
+the WORDTABLE can be the original-language (Hebrew/Greek) word table itself,
+so that each number is the row of the original-language word that the translated word comes from.
+(The OET Readers’ and Literal Versions work this way.)
+Row numbers are then NOT unique within the ESFM text:
+
+1. When SEVERAL translated words render ONE original-language word,
+they all have the same number, e.g., `he¦7953 can¦7953 lie¦7953` for one Hebrew verb.
+1. When ONE translated word renders SEVERAL original-language words as a unit,
+the row numbers are joined by plus signs (with no spaces), normally in original-language order,
+e.g., `Israelis¦25551+25552` for בְּנֵי יִשְׂרָאֵל (‘sons of Israel’),
+or `never¦116249+116250` for οὐ μή.
+The rows need not be consecutive.
+Don’t attach the extra number to a neighbouring translated word (like ‘the’ or ‘of’) instead.
+
+A plus sign was chosen because it never otherwise directly follows a word number:
+a comma could be punctuation, a hyphen separates the parts of a compound name
+like `Beyt¦4882-El¦4884`, and a slash separates alternative forms of a name.
+
+The full pattern for a word number is therefore `¦([1-9][0-9]*(?:\+[1-9][0-9]*)*)`.
+Software that can only use one row (e.g., for a single hyperlink)
+should use the first number, but must still consume the whole sequence
+so that no `+NNN` is left in the displayed or exported text.
+(This method is the direct equivalent of the semicolon-separated _OrigRows_ column
+described in [Many to many alignment](#many-to-many-alignment) below.)
 
 # Why have word numbers?
 
@@ -494,6 +533,14 @@ Note that we use a semi-colon instead of a comma
 so that CSV parsers are less likely to become confused.
 
 Again, they need not be consecutive original language words.
+
+If the ESFM text links directly to the original-language word table
+(see [Linking directly to an original-language table](#linking-directly-to-an-original-language-table) above),
+the same thing is written in the text itself as:
+
+```
+asara¦492+493
+```
 
 Apart from the _OrigLines_ columns, none of the other column names
 are yet specified by this ESFM spec.
