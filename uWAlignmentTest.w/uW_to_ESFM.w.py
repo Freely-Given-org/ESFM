@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run
 # -*- coding: utf-8 -*-
 #
 # uW_to_ESFM_w.w.py
@@ -7,20 +7,9 @@
 #
 # Copyright (C) 2023 Robert Hunt
 # Author: Robert Hunt <Freely.Given.org+BOS@gmail.com>
-# License: See gpl-3.0.txt
-#
-#   This program is free software: you can redistribute it and/or modify
-#   it under the terms of the GNU General Public License as published by
-#   the Free Software Foundation, either version 3 of the License, or
-#   (at your option) any later version.
-#
-#   This program is distributed in the hope that it will be useful,
-#   but WITHOUT ANY WARRANTY; without even the implied warranty of
-#   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#   GNU General Public License for more details.
-#
-#   You should have received a copy of the GNU General Public License
-#   along with this program.  If not, see <https://www.gnu.org/licenses/>.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 """
 Module handling uW_to_ESFM_w functions.
@@ -32,10 +21,9 @@ from typing import Dict, List, Tuple, Optional
 from pathlib import Path
 import logging
 
-import sys
-sys.path.append( '../../BibleOrgSys/' )
 import BibleOrgSys.BibleOrgSysGlobals as BibleOrgSysGlobals
 from BibleOrgSys.BibleOrgSysGlobals import fnPrint, vPrint, dPrint
+import bos_books_codes_py
 
 
 LAST_MODIFIED_DATE = '2023-02-20' # by RJH
@@ -82,8 +70,8 @@ def UGNT_to_ESFM( BBB:str ) -> List[Tuple[str,str,str]]:
 
     grkWordFilename, grkWordList = UGNT_to_TSV( BBB )
 
-    UUU = BibleOrgSysGlobals.loadedBibleBooksCodes.getUSFMAbbreviation( BBB ).upper()
-    bookNumberStr = BibleOrgSysGlobals.loadedBibleBooksCodes.getUSFMNumStr( BBB )
+    UUU = bos_books_codes_py.getUSFMAbbreviation( BBB ).upper()
+    bookNumberStr = bos_books_codes_py.getUSFMNumStr( BBB )
     inputFilepath = UGNT_USFM_SOURCE_FOLDER.joinpath( f'{bookNumberStr}-{UUU}.usfm' )
     outputFilepath = UGNT_ESFM_DESTINATION_FOLDER.joinpath( f'{BBB}.ESFM' )
     with open( inputFilepath, 'rt', encoding='utf-8' ) as ugnt_input_file:
@@ -102,8 +90,8 @@ def UGNT_to_TSV( BBB:str ) -> Tuple[str,List[Tuple[str,str,str]]]:
     """
     fnPrint( DEBUGGING_THIS_MODULE, f"UGNT_to_TSV( {BBB} )" )
 
-    UUU = BibleOrgSysGlobals.loadedBibleBooksCodes.getUSFMAbbreviation( BBB ).upper()
-    bookNumberStr = BibleOrgSysGlobals.loadedBibleBooksCodes.getUSFMNumStr( BBB )
+    UUU = bos_books_codes_py.getUSFMAbbreviation( BBB ).upper()
+    bookNumberStr = bos_books_codes_py.getUSFMNumStr( BBB )
     inputFilepath = UGNT_USFM_SOURCE_FOLDER.joinpath( f'{bookNumberStr}-{UUU}.usfm' )
     tsvFilename = f'{BBB}.tsv'
     outputFilepath = UGNT_ESFM_DESTINATION_FOLDER.joinpath( tsvFilename )
@@ -128,7 +116,7 @@ def UGNT_to_TSV( BBB:str ) -> Tuple[str,List[Tuple[str,str,str]]]:
                 assert rest
                 V = '0'
                 C = rest
-                # if C=='2': halt
+                # if C=='2': assert False, "We want to stop here"
                 assert C.isdigit()
             elif marker == 'v':
                 assert rest
@@ -181,8 +169,8 @@ def ULT_to_ESFM( BBB:str, grkWordList:List[Tuple[str,str,str]] ) -> bool:
 
     datafilename, alignmentList = ULT_to_TSV( BBB, grkWordList )
 
-    UUU = BibleOrgSysGlobals.loadedBibleBooksCodes.getUSFMAbbreviation( BBB ).upper()
-    bookNumberStr = BibleOrgSysGlobals.loadedBibleBooksCodes.getUSFMNumStr( BBB )
+    UUU = bos_books_codes_py.getUSFMAbbreviation( BBB ).upper()
+    bookNumberStr = bos_books_codes_py.getUSFMNumStr( BBB )
     inputFilepath = ULT_USFM_SOURCE_FOLDER.joinpath( f'{bookNumberStr}-{UUU}.usfm' )
     outputFilepath = ULT_ESFM_DESTINATION_FOLDER.joinpath( f'{BBB}.ESFM' )
     with open( inputFilepath, 'rt', encoding='utf-8' ) as aligned_translation_usfm_input_file:
@@ -201,8 +189,8 @@ def ULT_to_TSV( BBB:str, originalLgBookWordList:List[Tuple[str,str,str]] ) -> Tu
     fnPrint( DEBUGGING_THIS_MODULE, f"ULT_to_TSV( {BBB} )" )
 
     # First load of all the alignment data for the book into a large list
-    UUU = BibleOrgSysGlobals.loadedBibleBooksCodes.getUSFMAbbreviation( BBB ).upper()
-    bookNumberStr = BibleOrgSysGlobals.loadedBibleBooksCodes.getUSFMNumStr( BBB )
+    UUU = bos_books_codes_py.getUSFMAbbreviation( BBB ).upper()
+    bookNumberStr = bos_books_codes_py.getUSFMNumStr( BBB )
     inputFilepath = ULT_USFM_SOURCE_FOLDER.joinpath( f'{bookNumberStr}-{UUU}.usfm' )
     with open( inputFilepath, 'rt', encoding='utf-8' ) as ult_input_file:
         # TODO: What about unaligned words
@@ -232,7 +220,7 @@ def ULT_to_TSV( BBB:str, originalLgBookWordList:List[Tuple[str,str,str]] ) -> Tu
                 assert rest
                 V = '0'
                 C = rest
-                # if C=='2': halt
+                # if C=='2': assert False, "We want to stop here"
                 assert C.isdigit()
             elif marker == 'v':
                 if word_fields:
@@ -281,12 +269,12 @@ def ULT_to_TSV( BBB:str, originalLgBookWordList:List[Tuple[str,str,str]] ) -> Tu
                 lastOriginalWordTuple = None
                 normalisedVerseAlignments.append( (verseOriginalWordList,verseTranslatedWordList) )
         # print( c, v, ([],None) in normalisedVerseAlignments, len(normalisedVerseAlignments), normalisedVerseAlignments )
-        if ([],None) in normalisedVerseAlignments: halt
+        if ([],None) in normalisedVerseAlignments: assert False, "We want to stop here"
         normalisedAlignments.append( (c,v,normalisedVerseAlignments) )
     vPrint( 'Normal', DEBUGGING_THIS_MODULE, f"    {BBB} {normalisedCount:,} alignment pairs combined")
-    # print( f"({len(normalisedAlignments)}) {normalisedAlignments[0]}" ); halt
+    # print( f"({len(normalisedAlignments)}) {normalisedAlignments[0]}" ); assert False, "We want to stop here"
     # print( ([],None) in normalisedAlignments, len(normalisedAlignments), normalisedAlignments )
-    if ([],None) in normalisedAlignments: halt
+    if ([],None) in normalisedAlignments: assert False, "We want to stop here"
     # print( f"{normalisedAlignments[-2:]=}" )
 
     # Now write the alignment data for the book into a TSV file
@@ -406,7 +394,7 @@ def parse_aligned_word_fields( ref:str, fields:str ) -> List[Tuple[List[Tuple[st
             if grkWords:
                 alignList.append( (grkWords,engWords) )
             else: assert not engWords
-            # if len(grkWords) > 1: halt
+            # if len(grkWords) > 1: assert False, "We want to stop here"
             grkWord = engWord = engWords = None
             grkWords = []
             startSearchIndex = ixBS + 9
@@ -452,9 +440,9 @@ def USFM_to_ESFM( BBB:str, lines:List[str], wordFilename:Optional[str]=None ) ->
 
     assert lines[0].startswith( '\\id ' )
     usfm_book_code = lines[0][4:7]
-    fileBBBFromIdLine = BibleOrgSysGlobals.loadedBibleBooksCodes.getBBBFromUSFMAbbreviation( usfm_book_code )
+    fileBBBFromIdLine = bos_books_codes_py.getBBBFromUSFMAbbreviation( usfm_book_code )
     assert fileBBBFromIdLine == BBB
-    assert fileBBBFromIdLine in BibleOrgSysGlobals.loadedBibleBooksCodes, f"{BBB=} {usfm_book_code=} {fileBBBFromIdLine=}"
+    assert bos_books_codes_py.is_valid_bos_book_code( fileBBBFromIdLine ), f"{BBB=} {usfm_book_code=} {fileBBBFromIdLine=}"
 
     assumedWorkName = lines[0][8:].strip()
     # print( f"{usfm_book_code} {assumedWorkName=}" )
@@ -502,7 +490,7 @@ def adjustOriginalWords( BBB:str, usfmLines:List[str], wordList:List[Tuple[str,s
             assert rest
             V = '0'
             C = rest
-            # if C=='2': halt
+            # if C=='2': assert False, "We want to stop here"
             assert C.isdigit()
             newList.append( f'\\c {rest}' )
         elif marker == 'v':
@@ -580,7 +568,7 @@ def adjustAlignedWords( BBB:str, usfmLines:List[str], alignmentList:List[Tuple[s
             assert rest
             V = '0'
             C = rest
-            # if C=='2': halt
+            # if C=='2': assert False, "We want to stop here"
             assert C.isdigit()
             newLineList.append( f'\\c {rest}' )
         elif marker == 'v':
@@ -609,7 +597,7 @@ def adjustAlignedWords( BBB:str, usfmLines:List[str], alignmentList:List[Tuple[s
                 newLineList.append( f'\\{marker} {rest}' )
             elif rest:
                 newLineList[-1] += f' {rest}'
-            else: halt
+            else: assert False, "We want to stop here"
         elif marker == 'zaln-s':
             # print( f"{BBB} {C}:{V} Got word '{rest}'")
             assert rest
@@ -618,7 +606,7 @@ def adjustAlignedWords( BBB:str, usfmLines:List[str], alignmentList:List[Tuple[s
                 newLineList.append( f'\\{marker} {rest}' )
             elif rest:
                 newLineList[-1] += f' {rest}'
-            else: halt
+            else: assert False, "We want to stop here"
         elif marker == 'ts\\*':
             assert not rest
             newLineList.append( '\\ts\\*' )
@@ -695,7 +683,7 @@ def convertLineAlignments( BBB:str, c:str, v:str, marker:str, rest:str, translat
             #     if alignedWordTuple == thisTuple:
             #         break
             # else:
-            #     print( f"No match found for {BBB} {c}:{v} {thisTuple} in {currentAlignment[1]=}" ); halt
+            #     print( f"No match found for {BBB} {c}:{v} {thisTuple} in {currentAlignment[1]=}" ); assert False, "We want to stop here"
             #     foundIndex = -1
             newField = f'\\w {engWord}|{translatedWordNum}\\w*'
             # if foundIndex == len(currentAlignment[1]) - 1: # it was the last translated word in the alignment
