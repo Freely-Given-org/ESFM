@@ -178,6 +178,8 @@ they all have the same number, e.g., `he¦7953 can¦7953 lie¦7953` for one Hebr
 the row numbers are joined by plus signs (with no spaces), normally in original-language order,
 e.g., `Israelis¦25551+25552` for בְּנֵי יִשְׂרָאֵל (‘sons of Israel’),
 or `never¦116249+116250` for οὐ μή.
+There can be as many numbers as needed,
+e.g., `henceforth¦38141+38142+38143` for the three Greek words ἀπὸ τοῦ νῦν (‘from the now’).
 The rows need not be consecutive.
 Don’t attach the extra number to a neighbouring translated word (like ‘the’ or ‘of’) instead.
 
