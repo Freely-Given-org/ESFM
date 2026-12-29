@@ -98,19 +98,19 @@ form part of this specification.
 
 ## Alternative headings
 
-A line like `\zalt_s1` is a heading that isn't displayed with the text,
+A line like `\zalts1` is a heading that isn't displayed with the text,
 e.g., one that other translations use for the passage, or one that they have at a different place.
 It can help readers to find a passage from the heading that they remember.
 
 ```
 \s1 The punishment of Yisrael's enemies
-\zalt_s1 Judgment on Neighbouring Nations; Judah's triumph over her enemies
+\zalts1 Judgment on Neighbouring Nations; Judah's triumph over her enemies
 \p
 \v 1 …
 ```
 
-1. The marker is `zalt_` followed by any USFM marker that starts a line,
-e.g., `\zalt_s1`, `\zalt_s2`, `\zalt_r`, or `\zalt_d`.
+1. The marker is `zalt` followed by any USFM marker that starts a line,
+e.g., `\zalts1`, `\zalts2`, `\zaltr`, or `\zaltd`.
 (USFM reserves markers starting with `z` for uses like this.)
 1. Several headings can be given on the same line, separated by '; ' (semicolon, space).
 1. The line goes where the heading would be, and applies to the text that follows it.
