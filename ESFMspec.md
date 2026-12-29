@@ -18,6 +18,7 @@ e.g., `Israelis¦25551+25552`
 (see [Linking directly to an original-language table](#linking-directly-to-an-original-language-table)).
 Every valid v0.6 file is also valid v0.7, but software that reads word numbers
 needs updating to accept the new form.
+Also, [alternative headings](#alternative-headings) can be included.
 
 ## USFM Headers
 
@@ -94,6 +95,27 @@ it can even include the edit history for each change.
 which contains reference information for the words in the text.
 1. The above three (optional) files described below also
 form part of this specification.
+
+## Alternative headings
+
+A line like `\zalt_s1` is a heading that isn't displayed with the text,
+e.g., one that other translations use for the passage, or one that they have at a different place.
+It can help readers to find a passage from the heading that they remember.
+
+```
+\s1 The punishment of Yisrael's enemies
+\zalt_s1 Judgment on Neighbouring Nations; Judah's triumph over her enemies
+\p
+\v 1 …
+```
+
+1. The marker is `zalt_` followed by any USFM marker that starts a line,
+e.g., `\zalt_s1`, `\zalt_s2`, `\zalt_r`, or `\zalt_d`.
+(USFM reserves markers starting with `z` for uses like this.)
+1. Several headings can be given on the same line, separated by '; ' (semicolon, space).
+1. The line goes where the heading would be, and applies to the text that follows it.
+1. Software should treat these lines like `\rem` lines (which they replace, e.g., `\rem /s1`),
+and leave them out when exporting to USFM or other formats.
 
 ## Words
 
